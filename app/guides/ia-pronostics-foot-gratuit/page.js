@@ -213,6 +213,23 @@ export default function GuidePage() {
           réussite. Du point de vue de l'analyse de données, c'est le seul des
           trois dont on peut réellement discuter la méthode.
         </p>
+        <h4 className="mb-2 text-lg font-semibold text-white">
+          Comment fonctionne l'algorithme de Forebet ?
+        </h4>
+        <p className="mb-4 text-slate-300">
+          Forebet combine plusieurs modèles statistiques — loi de Poisson pour
+          les buts, pondération de la forme récente, historique des
+          confrontations — appliqués à plus de 700 championnats sur quinze ans.
+          Le détail complet de{" "}
+          <Link
+            href="/guides/ia-pronostic-vs-forebet"
+            className="text-brand-300 hover:underline"
+          >
+            l'algorithme de Forebet
+          </Link>
+          , ainsi qu'un tableau comparatif « algorithme statistique vs IA
+          conversationnelle », sont expliqués dans notre page dédiée.
+        </p>
         <figure className="mb-4">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -409,7 +426,15 @@ export default function GuidePage() {
           >
             Qu'est-ce que l'intelligence artificielle ?
           </Link>{" "}
-          reprend les bases avec des exemples concrets.
+          reprend les bases avec des exemples concrets. Et pour trancher entre
+          un modèle statistique et un assistant IA, consultez{" "}
+          <Link
+            href="/guides/ia-pronostic-vs-forebet"
+            className="text-brand-300 hover:underline"
+          >
+            notre comparatif IA pronostic vs Forebet
+          </Link>
+          .
         </p>
       </section>
 
@@ -439,7 +464,7 @@ export default function GuidePage() {
             Explorer l'annuaire
           </Link>
           <Link href="/prompts" className="btn-secondary">
-            Voir les prompts
+            prompts de pronostic football
           </Link>
         </div>
         <p className="mt-2 text-sm text-slate-400">

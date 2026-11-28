@@ -412,7 +412,14 @@ export default function GuidePage() {
           Les rémunérations varient fortement selon l'expérience et l'employeur,
           mais les profils data et IA figurent parmi les mieux payés du secteur
           tech sénégalais — et le freelance permet de facturer aussi des clients
-          hors du pays, en devises.
+          hors du pays, en devises. Parmi les premiers revenus concrets :{" "}
+          <Link
+            href="/guides/creer-vendre-ebook-ia"
+            className="text-brand-300 hover:underline"
+          >
+            créer et vendre un ebook avec l'IA
+          </Link>
+          , une démarche réalisable dès la fin de la formation.
         </p>
       </section>
 
@@ -501,23 +508,44 @@ export default function GuidePage() {
               className="hover:underline"
             >
               Se former à l'IA en Côte d'Ivoire : formations et écoles (2026)
-            </Link>
+            </Link>{" "}
+            — même démarche, marché ivoirien.
           </li>
           <li>
             <Link
               href="/guides/se-former-ia-cameroun"
               className="hover:underline"
             >
-              Se former à l'IA au Cameroun : formations et écoles (2026)
-            </Link>
+              Comment se former à l'IA au Cameroun
+            </Link>{" "}
+            — écoles de Yaoundé et Douala, et ressources gratuites.
+          </li>
+          <li>
+            <Link
+              href="/guides/outils-ia-gratuits-francais-afrique"
+              className="hover:underline"
+            >
+              outils IA gratuits accessibles en Afrique
+            </Link>{" "}
+            — la sélection testée pour débuter sans budget.
+          </li>
+          <li>
+            <Link
+              href="/guides/creer-vendre-ebook-ia"
+              className="hover:underline"
+            >
+              créer et vendre un ebook avec l'IA
+            </Link>{" "}
+            — un premier revenu concret grâce aux compétences acquises.
           </li>
           <li>
             <Link
               href="/guides/strategies-nationales-ia-afrique-ouest"
               className="hover:underline"
             >
-              IA en Afrique de l'Ouest : les stratégies nationales en 2026
-            </Link>
+              stratégies nationales IA en Afrique de l'Ouest
+            </Link>{" "}
+            — le Sénégal et ses voisins dans la course régionale.
           </li>
           <li>
             <Link

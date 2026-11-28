@@ -266,8 +266,12 @@ export default function GuidePage() {
 
       <div className="glass-card flex flex-col items-start gap-4 p-6">
         <p className="text-slate-200">
-          👉 Découvrez d'autres prompts partagés et notés par la communauté,
-          ou explorez l'annuaire complet des outils IA.
+          👉 Ce guide n'est qu'un échantillon : vous pouvez{" "}
+          <Link href="/prompts" className="text-brand-300 hover:underline">
+            trouver des prompts ChatGPT
+          </Link>{" "}
+          supplémentaires, partagés et notés par la communauté, ou explorer
+          l'annuaire complet des outils IA.
         </p>
         <div className="flex flex-wrap gap-3">
           <Link href="/prompts" className="btn-primary">
