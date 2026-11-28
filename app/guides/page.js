@@ -42,6 +42,21 @@ export default function GuidesIndexPage() {
         {DESCRIPTION}
       </p>
 
+      <div className="glass-card mb-8 flex flex-col items-start gap-4 p-6">
+        <p className="text-slate-200">
+          📚 Tous ces guides s'appuient sur des prompts prêts à l'emploi :
+          retrouvez-les classés par usage dans la bibliothèque communautaire.
+        </p>
+        <div className="flex flex-wrap gap-3">
+          <Link href="/prompts" className="btn-primary">
+            Trouver des prompts IA en français
+          </Link>
+          <Link href="/submit" className="btn-secondary">
+            Soumettre un site IA
+          </Link>
+        </div>
+      </div>
+
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         {GUIDES.map((guide) => (
           <Link
