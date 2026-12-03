@@ -1,4 +1,5 @@
 import "./globals.css";
+import Script from "next/script";
 import Providers from "@/components/Providers";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -45,6 +46,17 @@ export default function RootLayout({ children }) {
   return (
     <html lang="fr">
       <head>
+        <Script
+          async
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-5VFX93P7"
+        />
+        <Script
+          id="google-tag-init"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer = window.dataLayer || [];\nfunction gtag(){dataLayer.push(arguments);}\ngtag('js', new Date());`,
+          }}
+        />
         <JsonLd data={websiteSchema()} />
         <JsonLd data={organizationSchema()} />
       </head>
