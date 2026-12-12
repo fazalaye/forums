@@ -16,6 +16,7 @@ async function getSites(slug) {
   if (!conn) return SEED_SITES.filter((s) => s.category === slug);
   const dbSites = await Site.find({ status: "approved", category: slug })
     .sort({ featured: -1, createdAt: -1 })
+    .select("-submittedBy")
     .lean();
   return JSON.parse(JSON.stringify(dbSites));
 }

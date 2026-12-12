@@ -1,8 +1,15 @@
 import { NextResponse } from "next/server";
 import { dbConnect } from "@/lib/mongodb";
 import Subscriber from "@/models/Subscriber";
+import { consumeRateLimit, getClientIp, rateLimitResponse } from "@/lib/rate-limit";
 
 export async function POST(request) {
+  // 10 signups per IP per 10 minutes: enough for normal use, blocks scripted
+  // address-collection / DB-flooding against this public endpoint.
+  if (!consumeRateLimit(`newsletter:${getClientIp(request)}`, 10, 10 * 60_000)) {
+    return rateLimitResponse(600);
+  }
+
   const { email, plan } = (await request.json()) || {};
 
   if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {

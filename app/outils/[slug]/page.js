@@ -36,7 +36,9 @@ const CATEGORY_GUIDANCE = {
 async function getSite(slug) {
   const conn = await dbConnect();
   if (conn) {
-    const site = await Site.findOne({ slug, status: "approved" }).lean();
+    const site = await Site.findOne({ slug, status: "approved" })
+      .select("-submittedBy")
+      .lean();
     if (site) return JSON.parse(JSON.stringify(site));
   }
 

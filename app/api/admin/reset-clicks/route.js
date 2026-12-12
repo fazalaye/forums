@@ -5,6 +5,8 @@ import Site from "@/models/Site";
 
 export const dynamic = "force-dynamic";
 
+// Mutating (and destructive): exposed as POST only so it can never be fired
+// by an <img src>, a prefetched link or a cross-site GET navigation (CSRF).
 /**
  * Zeroes every outbound click counter.
  *
@@ -13,7 +15,7 @@ export const dynamic = "force-dynamic";
  * ranking restarts from filtered data only. Destructive and irreversible:
  * triggered manually by an admin, never automatically.
  */
-export async function GET() {
+export async function POST() {
   const session = await requireAdmin();
   if (!session) {
     return NextResponse.json({ error: "Accès refusé." }, { status: 403 });

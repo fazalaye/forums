@@ -12,7 +12,7 @@ export const dynamic = "force-dynamic";
  * appearing while the collection is empty. Skips titles that already
  * exist, so re-running is safe.
  */
-export async function GET() {
+export async function POST() {
   const session = await requireAdmin();
   if (!session) {
     return NextResponse.json({ error: "Accès réservé à l'administrateur." }, { status: 403 });

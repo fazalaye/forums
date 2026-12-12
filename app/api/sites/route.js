@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { dbConnect } from "@/lib/mongodb";
 import Site from "@/models/Site";
 import { SEED_SITES } from "@/data/sites";
+import { consumeRateLimit, getClientIp, rateLimitResponse } from "@/lib/rate-limit";
+import { isSafeExternalUrl } from "@/lib/url";
 
 function slugify(str) {
   return str
@@ -21,8 +23,10 @@ export async function GET(request) {
   let sites;
 
   if (conn) {
+    // Never expose submitter emails / internal fields through the public API.
     const dbSites = await Site.find({ status: "approved" })
       .sort({ featured: -1, createdAt: -1 })
+      .select("-submittedBy")
       .lean();
     sites = dbSites.length > 0 ? dbSites : SEED_SITES;
   } else {
@@ -46,13 +50,27 @@ export async function GET(request) {
 }
 
 export async function POST(request) {
-  const body = await request.json();
+  // 5 submissions per IP per hour blocks scripted directory spam.
+  if (!consumeRateLimit(`sites:${getClientIp(request)}`, 5, 60 * 60_000)) {
+    return rateLimitResponse(3600);
+  }
+
+  const body = await request.json().catch(() => null);
   const { name, url, category, description, pricing, priceLabel, submittedBy, featured } =
     body || {};
 
   if (!name || !url || !category || !description) {
     return NextResponse.json(
       { error: "Champs requis manquants (nom, url, catégorie, description)." },
+      { status: 400 }
+    );
+  }
+
+  // Only publicly reachable http(s) destinations may be stored — this is what
+  // /out/[slug] later redirects to, so validate at write time as well.
+  if (!isSafeExternalUrl(url)) {
+    return NextResponse.json(
+      { error: "URL invalide : seuls les liens http(s) publics sont autorisés." },
       { status: 400 }
     );
   }

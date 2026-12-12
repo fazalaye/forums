@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
  * title) to every existing Prompt document that doesn't have one yet.
  * Safe to re-run: only touches documents without a slug.
  */
-export async function GET() {
+export async function POST() {
   const session = await requireAdmin();
   if (!session) {
     return NextResponse.json({ error: "Accès réservé à l'administrateur." }, { status: 403 });

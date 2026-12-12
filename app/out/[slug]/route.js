@@ -3,6 +3,7 @@ import { dbConnect } from "@/lib/mongodb";
 import Site from "@/models/Site";
 import { SEED_SITES } from "@/data/sites";
 import { isBot } from "@/lib/bots";
+import { isSafeExternalUrl } from "@/lib/url";
 
 export async function GET(request, { params }) {
   const conn = await dbConnect();
@@ -29,7 +30,9 @@ export async function GET(request, { params }) {
     targetUrl = seedSite?.url;
   }
 
-  if (!targetUrl) {
+  // Never redirect to an unvalidated / unsafe destination: a stored or seeded
+  // URL could point at javascript:, an internal host, or a private IP.
+  if (!isSafeExternalUrl(targetUrl)) {
     return NextResponse.redirect(new URL("/", request.url));
   }
 

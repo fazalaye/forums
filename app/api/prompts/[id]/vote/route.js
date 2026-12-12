@@ -3,8 +3,15 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { dbConnect } from "@/lib/mongodb";
 import Prompt from "@/models/Prompt";
+import { consumeRateLimit, getClientIp, rateLimitResponse } from "@/lib/rate-limit";
 
 export async function POST(request, { params }) {
+  // 30 votes per IP per hour (the per-account check below already blocks
+  // double-voting; this caps scripted probing across many accounts).
+  if (!consumeRateLimit(`vote:${getClientIp(request)}`, 30, 60 * 60_000)) {
+    return rateLimitResponse(3600);
+  }
+
   const session = await getServerSession(authOptions);
   if (!session) {
     return NextResponse.json(

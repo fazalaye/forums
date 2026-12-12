@@ -34,6 +34,7 @@ async function getSites() {
   if (!conn) return SEED_SITES;
   const dbSites = await Site.find({ status: "approved" })
     .sort({ featured: -1, createdAt: -1 })
+    .select("-submittedBy")
     .lean();
   return dbSites.length > 0 ? JSON.parse(JSON.stringify(dbSites)) : SEED_SITES;
 }
