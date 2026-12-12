@@ -83,6 +83,19 @@ const CATEGORY_GUIDANCE = {
   },
 };
 
+/**
+ * Strips fields that must never reach the browser: submitter/author emails
+ * and the voter list (which is a list of email addresses).
+ */
+function stripPrivatePromptFields(doc) {
+  if (!doc) return doc;
+  const { authorEmail, voters, ...rest } = doc;
+  if (Array.isArray(rest.comments)) {
+    rest.comments = rest.comments.map(({ authorEmail, ...c }) => c);
+  }
+  return rest;
+}
+
 async function getPrompt(slugOrId) {
   const conn = await dbConnect();
   if (!conn) {
@@ -94,13 +107,17 @@ async function getPrompt(slugOrId) {
   }
 
   const bySlug = await Prompt.findOne({ slug: slugOrId }).lean();
-  if (bySlug) return { doc: JSON.parse(JSON.stringify(bySlug)), redirectTo: null };
+  if (bySlug)
+    return {
+      doc: stripPrivatePromptFields(JSON.parse(JSON.stringify(bySlug))),
+      redirectTo: null,
+    };
 
   if (mongoose.isValidObjectId(slugOrId)) {
     const byId = await Prompt.findById(slugOrId).lean();
     if (byId) {
       return {
-        doc: JSON.parse(JSON.stringify(byId)),
+        doc: stripPrivatePromptFields(JSON.parse(JSON.stringify(byId))),
         redirectTo: byId.slug || null,
       };
     }

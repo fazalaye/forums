@@ -4,6 +4,10 @@ import { authOptions } from "@/lib/auth";
 import { dbConnect } from "@/lib/mongodb";
 import Prompt from "@/models/Prompt";
 import { SEED_PROMPTS } from "@/data/prompts";
+import { consumeRateLimit, getClientIp, rateLimitResponse } from "@/lib/rate-limit";
+
+// Same rule as /api/prompts: emails and voter lists stay server-side.
+const PRIVATE_PROMPT_FIELDS = "-authorEmail -voters -comments.authorEmail";
 
 export async function GET(request, { params }) {
   const conn = await dbConnect();
@@ -16,7 +20,7 @@ export async function GET(request, { params }) {
     return NextResponse.json({ prompt, demoMode: true });
   }
 
-  const prompt = await Prompt.findById(params.id).lean();
+  const prompt = await Prompt.findById(params.id).select(PRIVATE_PROMPT_FIELDS).lean();
   if (!prompt) {
     return NextResponse.json({ error: "Prompt introuvable." }, { status: 404 });
   }
@@ -24,6 +28,11 @@ export async function GET(request, { params }) {
 }
 
 export async function POST(request, { params }) {
+  // 20 comments per IP per hour.
+  if (!consumeRateLimit(`comment:${getClientIp(request)}`, 20, 60 * 60_000)) {
+    return rateLimitResponse(3600);
+  }
+
   const session = await getServerSession(authOptions);
   if (!session) {
     return NextResponse.json(

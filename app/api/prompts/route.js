@@ -5,6 +5,11 @@ import { dbConnect } from "@/lib/mongodb";
 import Prompt from "@/models/Prompt";
 import { SEED_PROMPTS } from "@/data/prompts";
 import { slugify, truncateSlug } from "@/lib/slugify";
+import { consumeRateLimit, getClientIp, rateLimitResponse } from "@/lib/rate-limit";
+
+// Fields that must never leave the server through public read endpoints:
+// they contain user email addresses (authorEmail, comment authors, voters).
+const PRIVATE_PROMPT_FIELDS = "-authorEmail -voters -comments.authorEmail";
 
 export async function GET(request) {
   const { searchParams } = new URL(request.url);
@@ -15,7 +20,10 @@ export async function GET(request) {
   let prompts;
 
   if (conn) {
-    const dbPrompts = await Prompt.find({}).sort({ createdAt: -1 }).lean();
+    const dbPrompts = await Prompt.find({})
+      .sort({ createdAt: -1 })
+      .select(PRIVATE_PROMPT_FIELDS)
+      .lean();
     prompts = dbPrompts.length > 0 ? dbPrompts : SEED_PROMPTS;
   } else {
     prompts = SEED_PROMPTS;
@@ -37,6 +45,11 @@ export async function GET(request) {
 }
 
 export async function POST(request) {
+  // 10 prompt creations per IP per hour.
+  if (!consumeRateLimit(`prompts:${getClientIp(request)}`, 10, 60 * 60_000)) {
+    return rateLimitResponse(3600);
+  }
+
   const session = await getServerSession(authOptions);
   if (!session) {
     return NextResponse.json(

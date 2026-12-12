@@ -3,6 +3,7 @@ import { requireAdmin } from "@/lib/admin";
 import { dbConnect } from "@/lib/mongodb";
 import Site from "@/models/Site";
 import { VALID_CATEGORY_SLUGS } from "@/lib/sources/hackernews";
+import { isSafeExternalUrl } from "@/lib/url";
 
 export const dynamic = "force-dynamic";
 
@@ -81,6 +82,14 @@ export async function PATCH(request) {
     if (finalDescription.length < 20) {
       return NextResponse.json(
         { error: "Rédigez une description (20 caractères min.) avant de publier." },
+        { status: 400 }
+      );
+    }
+    // An approved site is what /out/[slug] redirects to — never let one point
+    // at javascript:, an internal host or a private IP (open redirect / SSRF).
+    if (!isSafeExternalUrl(site.url)) {
+      return NextResponse.json(
+        { error: "URL du site invalide ou non publique : publication impossible." },
         { status: 400 }
       );
     }

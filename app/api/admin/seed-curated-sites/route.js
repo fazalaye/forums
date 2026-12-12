@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
  * CURATED_SITES into the real Site collection as approved staff picks.
  * Skips tools that already exist (by slug or URL), so re-running is safe.
  */
-export async function GET() {
+export async function POST() {
   const session = await requireAdmin();
   if (!session) {
     return NextResponse.json({ error: "Accès réservé à l'administrateur." }, { status: 403 });

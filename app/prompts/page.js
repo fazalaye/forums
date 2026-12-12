@@ -25,7 +25,11 @@ export const dynamic = "force-dynamic";
 async function getPrompts() {
   const conn = await dbConnect();
   if (!conn) return SEED_PROMPTS;
-  const dbPrompts = await Prompt.find({}).sort({ createdAt: -1 }).lean();
+  // Never ship author emails / voter lists to the browser bundle.
+  const dbPrompts = await Prompt.find({})
+    .sort({ createdAt: -1 })
+    .select("-authorEmail -voters -comments.authorEmail")
+    .lean();
   return dbPrompts.length > 0
     ? JSON.parse(JSON.stringify(dbPrompts))
     : SEED_PROMPTS;
