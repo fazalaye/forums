@@ -301,7 +301,11 @@ export default function GuidePage() {
           >
             pronostics foot IA gratuits : méthodes, données et limites
           </Link>
-          .
+          . Vous pouvez aussi parcourir notre bibliothèque de{" "}
+          <Link href="/prompts" className="text-brand-300 hover:underline">
+            prompts de pronostic football
+          </Link>{" "}
+          prêts à copier et à adapter à votre propre méthode d'analyse.
         </p>
       </section>
     </article>

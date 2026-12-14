@@ -65,6 +65,9 @@ export default async function HomePage({ searchParams }) {
           <a href="#annuaire" className="btn-primary">
             Explorer l'annuaire
           </a>
+          <Link href="/prompts" className="btn-secondary">
+            Trouver des prompts
+          </Link>
           <a href="/submit" className="btn-secondary">
             Soumettre votre site
           </a>
@@ -74,6 +77,21 @@ export default async function HomePage({ searchParams }) {
       <NewsletterInline />
 
       <FeaturedGuides />
+
+      <p className="-mt-10 text-sm text-slate-400">
+        Vous cherchez une méthode pas à pas ?{" "}
+        <Link
+          href="/guides/ia-pronostic-vs-forebet"
+          className="text-brand-300 hover:underline"
+        >
+          IA vs Forebet : le comparatif
+        </Link>{" "}
+        des algorithmes de pronostic foot, et notre bibliothèque pour{" "}
+        <Link href="/prompts" className="text-brand-300 hover:underline">
+          trouver des prompts
+        </Link>{" "}
+        prêts à copier.
+      </p>
 
       <AdBanner />
 

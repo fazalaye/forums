@@ -282,8 +282,8 @@ export default function GuidePage() {
             catégorie Chatbots & Assistants
           </Link>{" "}
           de PromptForums, ou pioche directement dans notre{" "}
-          <Link href="/prompts" className="text-brand-300 hover:underline">
-            bibliothèque de prompts
+          <Link href="/" className="text-brand-300 hover:underline">
+            annuaire d'outils IA
           </Link>
           .
         </p>
@@ -328,7 +328,12 @@ export default function GuidePage() {
 
       <div className="glass-card flex flex-col items-start gap-4 p-6">
         <p className="text-slate-200">
-          Ce guide est un point de départ. Sur{" "}
+          Ce guide est un point de départ : la communauté en ajoute
+          régulièrement, et vous trouverez{" "}
+          <Link href="/prompts" className="text-brand-300 hover:underline">
+            d'autres prompts Claude à copier dans la bibliothèque
+          </Link>
+          . Sur{" "}
           <strong className="text-white">PromptForums</strong>, retrouvez
           chaque outil testé, noté et comparé — mis à jour chaque semaine —
           et une bibliothèque de prompts prêts à copier.
@@ -337,8 +342,8 @@ export default function GuidePage() {
           <Link href="/?category=chatbots#annuaire" className="btn-primary">
             Explorer les chatbots IA
           </Link>
-          <Link href="/prompts" className="btn-secondary">
-            Voir les prompts
+          <Link href="/guides/meilleurs-prompts-chatgpt-2026" className="btn-secondary">
+            Guide des prompts Claude &amp; ChatGPT
           </Link>
         </div>
         <p className="mt-2 text-sm text-slate-400">

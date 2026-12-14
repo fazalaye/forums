@@ -203,16 +203,18 @@ export default function CaseStudyPage() {
           </pre>
         </div>
         <p className="mt-4 text-sm text-slate-400">
-          👉 Ce prompt n'est qu'un exemple parmi d'autres. Retrouvez notre
-          sélection des{" "}
+          👉 Ce prompt n'est qu'un exemple parmi d'autres : toute la{" "}
+          <Link href="/prompts" className="text-brand-300 hover:underline">
+            banque de prompts
+          </Link>{" "}
+          de la communauté est classée par usage, et notre sélection des{" "}
           <Link
             href="/guides/meilleurs-prompts-chatgpt-2026"
             className="text-brand-300 hover:underline"
           >
             meilleurs prompts ChatGPT en 2026
           </Link>
-          , classés par catégorie, pour d'autres usages (rédaction, marketing,
-          code...).
+          , détaille d'autres usages (rédaction, marketing, code...).
         </p>
       </section>
 
@@ -260,8 +262,8 @@ export default function CaseStudyPage() {
           meilleurs outils IA pour la génération visuelle ?
         </p>
         <div className="flex flex-wrap gap-3">
-          <Link href="/prompts" className="btn-primary">
-            Voir tous les prompts
+          <Link href="/guides/nano-banana-prompts" className="btn-primary">
+            Prompts image (Nano Banana)
           </Link>
           <Link href="/" className="btn-secondary">
             Explorer l'annuaire
